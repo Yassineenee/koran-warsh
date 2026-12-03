@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koran – Warsh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Amiri+Quran&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1e4,#0f1a15);--page:light-dark(#fffdf6,#15231c);--ink:light-dark(#1d2a22,#ece6d4);
+--muted:light-dark(#6b7466,#9aa596);--green:light-dark(#0f4d36,#7fc4a2);--gold:light-dark(#a8812f,#d6b35f);--line:light-dark(#e4dcc6,#2a3b32)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+aside{background:var(--green);color:#f3ecd8;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+aside h1{margin:0;padding:22px 20px 6px;font:700 30px/1.1 "Scheherazade New",serif}
+aside p{margin:0 20px 14px;font-size:13px;opacity:.8}
+#q{margin:0 16px 12px;padding:11px 12px;border-radius:8px;border:0;font:16px Inter,sans-serif;background:#ffffff1c;color:#fff}
+#q::placeholder{color:#ffffffa0}#q:focus{outline:2px solid var(--gold)}
+#list{list-style:none;margin:0;padding:0 8px 16px;overflow-y:auto;flex:1}
+#list a{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;color:inherit;text-decoration:none;min-height:44px}
+#list a:hover{background:#ffffff14}#list a.on{background:#ffffff26}
+#list .n{font-size:12px;opacity:.7;text-align:center;border:1px solid #ffffff40;border-radius:50%;width:30px;height:30px;line-height:28px}
+#list .ar{font:400 21px/1 "Scheherazade New",serif}
+main{padding:clamp(16px,4vw,48px)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:860px;margin:0 auto 16px}
+.bar button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--page);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.bar button:focus-visible{outline:2px solid var(--gold)}.bar .sp{flex:1}
+#menu{display:none}
+.sheet{max-width:860px;margin:0 auto;background:var(--page);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,44px);box-shadow:0 10px 30px #0000000f}
+.head{text-align:center;border:2px solid var(--gold);border-radius:10px;padding:14px;margin-bottom:18px;position:relative}
+.head::before{content:"";position:absolute;inset:4px;border:1px solid var(--gold);border-radius:7px;opacity:.5;pointer-events:none}
+.head .ar{font:700 38px/1.3 "Scheherazade New",serif;color:var(--green)}
+.head .lat{color:var(--muted);font-size:14px}
+.basm{text-align:center;font:400 calc(var(--fs)*1.05)/2 "Scheherazade New","Amiri Quran",serif;color:var(--green);margin:6px 0 14px}
+#text{direction:rtl;text-align:justify;text-align-last:center;font:400 var(--fs)/2.15 "Scheherazade New","Amiri Quran",serif}
+.v{transition:background .3s;border-radius:6px}.v:target,.v.hl{background:light-dark(#f3e6bf,#3a3520)}
+.num{color:var(--gold);font-size:.85em;margin:0 .25em;white-space:nowrap}
+.msg{text-align:center;color:var(--muted);padding:40px 0;font-size:15px;direction:ltr}
+.nav{display:flex;justify-content:space-between;gap:10px;max-width:860px;margin:16px auto 0}
+.nav button{min-height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--green);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+footer{max-width:860px;margin:20px auto 0;font-size:13px;color:var(--muted)}
+footer a{color:inherit}
+@media(max-width:800px){
+.app{grid-template-columns:1fr}
+aside{position:fixed;inset:0 auto 0 0;width:min(320px,88vw);z-index:5;transform:translateX(-100%);transition:transform .25s}
+aside.open{transform:none;box-shadow:0 0 0 100vmax #0006}
+#menu{display:inline-block}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="side">
+  <h1>القرآن الكريم</h1>
+  <p>Riwayat Warsh ʿan Nāfiʿ · 114 soera's</p>
+  <input id="q" type="search" placeholder="Zoek soera (naam of nummer)" autocomplete="off">
+  <ul id="list"></ul>
+</aside>
+<main>
+  <div class="bar">
+    <button id="menu" type="button">☰ Soera's</button>
+    <span class="sp"></span>
+    <button id="smaller" type="button" aria-label="Kleinere tekst">A−</button>
+    <button id="bigger" type="button" aria-label="Grotere tekst">A+</button>
+  </div>
+  <article class="sheet">
+    <div class="head"><div class="ar" id="tAr"></div><div class="lat" id="tLat"></div></div>
+    <div class="basm" id="basm" hidden></div>
+    <div id="text"><div class="msg">Laden…</div></div>
+  </article>
+  <div class="nav"><button id="prev" type="button">← Vorige soera</button><button id="next" type="button">Volgende soera →</button></div>
+  <footer>Tekst: Mushaf Warsh van het King Fahd Complex (qurancomplex.gov.sa), geladen via de open <a href="https://github.com/fawazahmed0/quran-api" target="_blank" rel="noopener">quran-api</a>. Vereist internetverbinding. Tip: open een vers direct met bv. <code>#2:255</code>.</footer>
+</main>
+</div>
+<script>
+{
+const S=[["الفاتحة","Al-Fātiḥa"],["البقرة","Al-Baqara"],["آل عمران","Āl ʿImrān"],["النساء","An-Nisāʾ"],["المائدة","Al-Māʾida"],["الأنعام","Al-Anʿām"],["الأعراف","Al-Aʿrāf"],["الأنفال","Al-Anfāl"],["التوبة","At-Tawba"],["يونس","Yūnus"],["هود","Hūd"],["يوسف","Yūsuf"],["الرعد","Ar-Raʿd"],["إبراهيم","Ibrāhīm"],["الحجر","Al-Ḥijr"],["النحل","An-Naḥl"],["الإسراء","Al-Isrāʾ"],["الكهف","Al-Kahf"],["مريم","Maryam"],["طه","Ṭā-Hā"],["الأنبياء","Al-Anbiyāʾ"],["الحج","Al-Ḥajj"],["المؤمنون","Al-Muʾminūn"],["النور","An-Nūr"],["الفرقان","Al-Furqān"],["الشعراء","Ash-Shuʿarāʾ"],["النمل","An-Naml"],["القصص","Al-Qaṣaṣ"],["العنكبوت","Al-ʿAnkabūt"],["الروم","Ar-Rūm"],["لقمان","Luqmān"],["السجدة","As-Sajda"],["الأحزاب","Al-Aḥzāb"],["سبأ","Sabaʾ"],["فاطر","Fāṭir"],["يس","Yā-Sīn"],["الصافات","Aṣ-Ṣāffāt"],["ص","Ṣād"],["الزمر","Az-Zumar"],["غافر","Ghāfir"],["فصلت","Fuṣṣilat"],["الشورى","Ash-Shūrā"],["الزخرف","Az-Zukhruf"],["الدخان","Ad-Dukhān"],["الجاثية","Al-Jāthiya"],["الأحقاف","Al-Aḥqāf"],["محمد","Muḥammad"],["الفتح","Al-Fatḥ"],["الحجرات","Al-Ḥujurāt"],["ق","Qāf"],["الذاريات","Adh-Dhāriyāt"],["الطور","Aṭ-Ṭūr"],["النجم","An-Najm"],["القمر","Al-Qamar"],["الرحمن","Ar-Raḥmān"],["الواقعة","Al-Wāqiʿa"],["الحديد","Al-Ḥadīd"],["المجادلة","Al-Mujādila"],["الحشر","Al-Ḥashr"],["الممتحنة","Al-Mumtaḥana"],["الصف","Aṣ-Ṣaff"],["الجمعة","Al-Jumuʿa"],["المنافقون","Al-Munāfiqūn"],["التغابن","At-Taghābun"],["الطلاق","Aṭ-Ṭalāq"],["التحريم","At-Taḥrīm"],["الملك","Al-Mulk"],["القلم","Al-Qalam"],["الحاقة","Al-Ḥāqqa"],["المعارج","Al-Maʿārij"],["نوح","Nūḥ"],["الجن","Al-Jinn"],["المزمل","Al-Muzzammil"],["المدثر","Al-Muddaththir"],["القيامة","Al-Qiyāma"],["الإنسان","Al-Insān"],["المرسلات","Al-Mursalāt"],["النبأ","An-Nabaʾ"],["النازعات","An-Nāziʿāt"],["عبس","ʿAbasa"],["التكوير","At-Takwīr"],["الانفطار","Al-Infiṭār"],["المطففين","Al-Muṭaffifīn"],["الانشقاق","Al-Inshiqāq"],["البروج","Al-Burūj"],["الطارق","Aṭ-Ṭāriq"],["الأعلى","Al-Aʿlā"],["الغاشية","Al-Ghāshiya"],["الفجر","Al-Fajr"],["البلد","Al-Balad"],["الشمس","Ash-Shams"],["الليل","Al-Layl"],["الضحى","Aḍ-Ḍuḥā"],["الشرح","Ash-Sharḥ"],["التين","At-Tīn"],["العلق","Al-ʿAlaq"],["القدر","Al-Qadr"],["البينة","Al-Bayyina"],["الزلزلة","Az-Zalzala"],["العاديات","Al-ʿĀdiyāt"],["القارعة","Al-Qāriʿa"],["التكاثر","At-Takāthur"],["العصر","Al-ʿAṣr"],["الهمزة","Al-Humaza"],["الفيل","Al-Fīl"],["قريش","Quraysh"],["الماعون","Al-Māʿūn"],["الكوثر","Al-Kawthar"],["الكافرون","Al-Kāfirūn"],["النصر","An-Naṣr"],["المسد","Al-Masad"],["الإخلاص","Al-Ikhlāṣ"],["الفلق","Al-Falaq"],["الناس","An-Nās"]];
+const BASES=["https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quranwarsh/","https://fastly.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quranwarsh/"];
+const $=id=>document.getElementById(id);
+const cache={};let cur=1,fs=34,basmala="";
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯʿʾـً-ْ'ʿʾ\-\s]/g,"").replace(/^al|^a[nsrtdzl]h?/,"");
+try{fs=+localStorage.getItem("warsh-fs")||34}catch(e){}
+const applyFs=()=>{document.documentElement.style.setProperty("--fs",fs+"px");try{localStorage.setItem("warsh-fs",fs)}catch(e){}};
+applyFs();
+
+function renderList(f){
+  const q=(f||"").trim(),nq=norm(q);
+  $("list").innerHTML=S.map((s,i)=>{const n=i+1;
+    if(q&&!(String(n)===q||s[0].includes(q)||norm(s[1]).includes(nq)||s[1].toLowerCase().includes(q.toLowerCase())))return"";
+    return `<li><a href="#${n}" data-n="${n}" class="${n===cur?"on":""}"><span class="n">${n}</span><span>${s[1]}</span><span class="ar">${s[0]}</span></a></li>`}).join("");
+}
+async function get(n){
+  if(cache[n])return cache[n];
+  let err;
+  for(const b of BASES){try{const r=await fetch(b+n+".min.json");if(!r.ok)throw new Error(r.status);const j=await r.json();return cache[n]=j.chapter}catch(e){err=e}}
+  throw err;
+}
+async function show(n,verse){
+  cur=n;const s=S[n-1];
+  $("tAr").textContent="سُورَةُ "+s[0];$("tLat").textContent=n+". "+s[1];
+  document.title=s[1]+" – Koran Warsh";
+  $("prev").disabled=n===1;$("next").disabled=n===114;
+  renderList($("q").value);
+  const t=$("text");t.innerHTML='<div class="msg">Soera laden…</div>';$("basm").hidden=true;
+  try{
+    if(!basmala&&n!==1){const f=await get(1);basmala=f[0].text}
+    const vs=await get(n);if(cur!==n)return;
+    if(n!==1&&n!==9&&basmala){$("basm").textContent=basmala;$("basm").hidden=false}
+    t.textContent="";
+    for(const v of vs){
+      const sp=document.createElement("span");sp.className="v";sp.id="v"+v.verse;
+      sp.append(v.text+" ");
+      const nm=document.createElement("span");nm.className="num";nm.textContent="﴿"+ar(v.verse)+"﴾";
+      sp.append(nm," ");t.append(sp);
+    }
+    if(verse){const el=$("v"+verse);if(el){el.classList.add("hl");el.scrollIntoView({block:"center"});setTimeout(()=>el.classList.remove("hl"),3000)}}
+    else window.scrollTo({top:0});
+  }catch(e){
+    t.innerHTML='<div class="msg">Kon de tekst niet laden. Controleer je internetverbinding en probeer opnieuw.<br><br><button type="button" id="retry" style="min-height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--green);color:#fff;cursor:pointer">Opnieuw proberen</button></div>';
+    $("retry").onclick=()=>show(n,verse);
+  }
+}
+function route(){
+  const m=location.hash.slice(1).match(/^(\d{1,3})(?::(\d{1,3}))?$/);
+  let n=m?+m[1]:1;if(n<1||n>114)n=1;
+  show(n,m&&m[2]?+m[2]:0);
+  $("side").classList.remove("open");
+}
+$("q").addEventListener("input",e=>renderList(e.target.value));
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter"){const a=$("list").querySelector("a");if(a)location.hash=a.dataset.n}});
+$("prev").onclick=()=>{if(cur>1)location.hash=cur-1};
+$("next").onclick=()=>{if(cur<114)location.hash=cur+1};
+$("bigger").onclick=()=>{fs=Math.min(64,fs+3);applyFs()};
+$("smaller").onclick=()=>{fs=Math.max(20,fs-3);applyFs()};
+$("menu").onclick=e=>{e.stopPropagation();$("side").classList.toggle("open")};
+document.addEventListener("click",e=>{const s=$("side");if(s.classList.contains("open")&&!s.contains(e.target))s.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.key==="ArrowLeft")$("next").click();if(e.key==="ArrowRight")$("prev").click()});
+window.addEventListener("hashchange",route);
+renderList("");route();
+}
+</script>
+</body>
+</html>

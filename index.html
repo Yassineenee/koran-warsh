@@ -26,7 +26,21 @@ aside .sub{margin:0 20px 10px;font-size:13px;opacity:.8}
 #resume[hidden]{display:none}
 .tabs{display:flex;gap:4px;margin:0 16px 10px;background:#00000026;border-radius:9px;padding:3px}
 .tabs button{flex:1;min-height:38px;border:0;border-radius:7px;background:none;color:#f3ecd8;font-size:14px;font-weight:600;cursor:pointer}
-.tabs button.on{background:#ffffff2e}
+.tabs button.on{background:#ffffff2e}.tabs button[data-tab=b]{flex:.6}
+.kp{padding:4px 10px 12px;font-size:14px}
+.kp h3{margin:2px 0 6px;font-size:17px}
+.kp p{margin:6px 0;opacity:.9}
+.kp .card{background:#ffffff14;border:1px solid #ffffff2e;border-radius:10px;padding:12px;margin:8px 0}
+.kp .big{font-size:20px;font-weight:600;line-height:1.3}
+.kp .meter{height:8px;border-radius:5px;background:#ffffff26;overflow:hidden;margin:8px 0 4px}.kp .meter i{display:block;height:100%;background:var(--gold)}
+.kp .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.kp button,.kp select,.kp input{min-height:44px;border-radius:8px;border:1px solid #ffffff40;background:#ffffff1c;color:#fff;padding:0 12px;font-size:15px;cursor:pointer}
+.kp select option{color:#1d2a22}
+.kp .pri{background:var(--gold);color:#1d2a22;border-color:var(--gold);font-weight:600}
+.kp .days{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px}
+.kp .days a{display:block;text-align:center;padding:8px 0;border-radius:7px;background:#ffffff12;color:inherit;text-decoration:none;font-size:13px;min-height:0}
+.kp .days a.done{background:var(--gold);color:#1d2a22}.kp .days a.cur{outline:2px solid #fff}
+.kp .warn{color:#ffd9a0}
 #q{margin:0 16px 10px;padding:11px 12px;border-radius:8px;border:0;font-size:16px;background:#ffffff1c;color:#fff}
 #q::placeholder{color:#ffffffa0}
 aside :focus-visible{outline:2px solid var(--gold);outline-offset:1px}
@@ -52,7 +66,8 @@ aside :focus-visible{outline:2px solid var(--gold);outline-offset:1px}
   <div class="tabs" role="tablist">
     <button type="button" data-tab="s" class="on">Soera's</button>
     <button type="button" data-tab="j">Juz'</button>
-    <button type="button" data-tab="b">Bladwijzers</button>
+    <button type="button" data-tab="k">Khatm</button>
+    <button type="button" data-tab="b" aria-label="Bladwijzers" title="Bladwijzers">★</button>
   </div>
   <input id="q" type="search" placeholder="Filter soera (naam of nummer)" autocomplete="off">
   <ul id="list"></ul>
@@ -89,6 +104,8 @@ main{padding:clamp(14px,3.5vw,44px);padding-bottom:140px}
 #text.hide .v:not(.shown) .a{color:transparent;background:light-dark(#efe8d6,#20302a);border-radius:6px;text-shadow:none}
 #text.hide .v:not(.shown) .t{filter:blur(6px)}
 .msg{text-align:center;color:var(--muted);padding:40px 0;font-size:15px;direction:ltr}
+.kend{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;direction:ltr;margin:14px 0;padding:10px;border:1px dashed var(--gold);border-radius:10px;font:600 14px/1.4 Inter,sans-serif;color:var(--gold)}
+.kend button{min-height:40px;border-radius:8px;border:0;background:var(--green);color:#fff;padding:0 12px;font-weight:600;cursor:pointer}
 .nav{display:flex;justify-content:space-between;gap:10px;max-width:880px;margin:16px auto 0}
 .nav button{min-height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--green);color:#fff;font-weight:600;font-size:14px;cursor:pointer}
 .nav button:disabled{opacity:.35;cursor:default}
@@ -189,7 +206,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const store={get(k,d){try{const v=localStorage.getItem("warsh-"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("warsh-"+k,JSON.stringify(v))}catch(e){}}};
 let D=null,NL=null,cur=1,tab="s",sel=0;
 let fs=store.get("fs",34),tr=store.get("tr",false),hide=false,theme=store.get("theme","auto");
-let bms=store.get("bms",[]),prog=store.get("prog",{}),last=store.get("last",null);
+let bms=store.get("bms",[]),prog=store.get("prog",{}),last=store.get("last",null),plan=store.get("plan",null);
 
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1800)}
 function applyFs(){document.documentElement.style.setProperty("--fs",fs+"px");store.set("fs",fs)}
@@ -197,6 +214,50 @@ function applyTheme(){const r=document.documentElement;if(theme==="auto")r.remov
 async function loadD(){if(D)return D;if(window.WARSH)return D=window.WARSH;const r=await fetch("warsh.json");if(!r.ok)throw new Error(r.status);return D=await r.json()}
 async function loadNL(){if(NL)return NL;if(window.WARSH_NL)return NL=window.WARSH_NL;const r=await fetch("nl.json");if(!r.ok)throw new Error(r.status);return NL=await r.json()}
 const ref=(s,v)=>S[s-1][1]+" "+s+":"+v;
+
+/* ---------- khatm planner ---------- */
+const TOTALP=604;
+function todayStr(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function dayDiff(a,b){const [y1,m1,d1]=a.split("-").map(Number),[y2,m2,d2]=b.split("-").map(Number);return Math.round((Date.UTC(y2,m2-1,d2)-Date.UTC(y1,m1-1,d1))/864e5)}
+function portion(d){ // day d (1-based) -> {p1,p2,from:[s,v],to:[s,v]}
+  const p1=1+Math.round((d-1)*TOTALP/plan.days),p2=Math.round(d*TOTALP/plan.days);
+  let from=null,to=null;
+  D.pages.forEach((row,si)=>row.forEach((pg,vi)=>{if(pg>=p1&&pg<=p2){if(!from)from=[si+1,vi+1];to=[si+1,vi+1]}}));
+  return{p1,p2,from,to};
+}
+const doneSet=()=>new Set(plan.done);
+function curDay(){const ds=doneSet();for(let d=1;d<=plan.days;d++)if(!ds.has(d))return d;return 0}
+function markDone(d){if(!plan.done.includes(d))plan.done.push(d);store.set("plan",plan);if(curDay()===0)toast("Khatm voltooid! تقبل الله");else toast("Dag "+d+" afgevinkt");renderList();show(cur,0,true)}
+function renderKhatm(){
+  if(!D)return'<li class="empty">Laden…</li>';
+  if(!plan)return`<li class="kp"><h3>Khatm-planner</h3><p>Lees de hele Koran uit in een vast aantal dagen. De site verdeelt de 604 pagina's van de Warsh-mushaf en houdt bij waar je bent.</p>
+    <div class="card"><label for="kDays">In hoeveel dagen?</label><div class="row">
+    <select id="kDays">${[7,10,15,20,29,30,40,60,90].map(n=>`<option value="${n}"${n===30?" selected":""}>${n} dagen (± ${Math.ceil(TOTALP/n)} pag./dag)</option>`).join("")}</select>
+    <button type="button" class="pri" id="kStart">Start khatm</button></div></div></li>`;
+  const d=curDay(),ds=doneSet(),n=plan.done.length,elapsed=dayDiff(plan.start,todayStr())+1;
+  let status="";
+  if(d===0)status="Khatm voltooid. تقبل الله منك";
+  else{const behind=Math.min(elapsed,plan.days)-n-1;status=behind>0?`<span class="warn">${behind} ${behind===1?"dag":"dagen"} achter op schema</span>`:(n>elapsed?"Voor op schema":"Op schema")}
+  let card="";
+  if(d){const P=portion(d);card=`<div class="card"><div>Dag ${d} van ${plan.days}</div>
+    <div class="big">${esc(ref(P.from[0],P.from[1]))}<br>t/m ${esc(ref(P.to[0],P.to[1]))}</div>
+    <p>Pagina ${P.p1}–${P.p2} (${P.p2-P.p1+1} pag.)</p>
+    <div class="row"><button type="button" class="pri" id="kRead">Lezen</button><button type="button" id="kDone">✓ Gelezen</button></div></div>`}
+  return`<li class="kp"><h3>Mijn khatm</h3>${card}
+    <div class="meter"><i style="width:${(n/plan.days*100).toFixed(1)}%"></i></div>
+    <p>${n} van ${plan.days} dagen gelezen · ${status}</p>
+    <p style="font-size:13px;opacity:.75">Gestart op ${esc(plan.start.split("-").reverse().join("-"))}</p>
+    <ul class="days">${Array.from({length:plan.days},(_,i)=>{const k=i+1,P=portion(k);return`<li><a href="#${P.from[0]}:${P.from[1]}" class="${ds.has(k)?"done":""} ${k===d?"cur":""}" title="Dag ${k}: ${esc(ref(P.from[0],P.from[1]))}">${k}</a></li>`}).join("")}</ul>
+    <div class="row">${n?'<button type="button" id="kUndo">Laatste ongedaan maken</button>':""}<button type="button" id="kStop">Plan stoppen</button></div></li>`;
+}
+$("list").addEventListener("click",e=>{
+  const id=e.target.id;
+  if(id==="kStart"){plan={days:+$("kDays").value,start:todayStr(),done:[]};store.set("plan",plan);renderList();show(cur,0,true);toast("Khatm gestart")}
+  else if(id==="kRead"){const P=portion(curDay());location.hash=P.from[0]+":"+P.from[1];$("side").classList.remove("open")}
+  else if(id==="kDone")markDone(curDay());
+  else if(id==="kUndo"){plan.done.sort((a,b)=>a-b).pop();store.set("plan",plan);renderList();show(cur,0,true)}
+  else if(id==="kStop"){if(e.target.dataset.sure){plan=null;store.set("plan",null);renderList();show(cur,0,true);toast("Plan gestopt")}else{e.target.dataset.sure="1";e.target.textContent="Zeker? Klik nogmaals"}}
+});
 
 /* ---------- sidebar ---------- */
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯʿʾ'ʿʾ\-\s]/g,"");
@@ -208,6 +269,7 @@ function renderList(){
       return `<li><a href="#${n}" class="${n===cur?"on":""}"><span class="n" data-st="${prog[n]||0}">${n}</span><span>${s[1]}</span><span class="ar">${s[0]}</span></a></li>`}).join("")||'<li class="empty">Geen soera gevonden.</li>';
   }else if(tab==="j"){
     l.innerHTML=D?D.juz.map(([s,v],i)=>`<li><a href="#${s}:${v}"><span class="n">${i+1}</span><span>Juz' ${i+1}<small>${esc(ref(s,v))}</small></span><span></span></a></li>`).join(""):'<li class="empty">Laden…</li>';
+  }else if(tab==="k"){l.innerHTML=renderKhatm();
   }else{
     l.innerHTML=bms.length?bms.map(([s,v],i)=>`<li><div class="bm"><a href="#${s}:${v}" style="display:block;padding:0;min-height:0">${esc(ref(s,v))}<small>${esc(S[s-1][0])}</small></a><button type="button" data-del="${i}" aria-label="Verwijder bladwijzer">✕</button></div></li>`).join(""):'<li class="empty">Nog geen bladwijzers. Klik op een vers en kies ☆ Bladwijzer.</li>';
   }
@@ -228,7 +290,7 @@ function nlFor(s,w){ // translation for Warsh verse w (1-based): Hafs verses fir
   const parts=[];for(let h=from;h<=b;h++)parts.push([h,NL.verses[s-1][h-1]]);return{parts};
 }
 function markBms(){for(const el of document.querySelectorAll("#text .v"))el.classList.toggle("bmk",bms.some(([s,v])=>s===cur&&v===+el.dataset.v))}
-async function show(n,verse){
+async function show(n,verse,keep){const sy=scrollY;
   cur=n;sel=0;$("acts").hidden=true;const s=S[n-1];
   $("tAr").textContent="سُورَةُ "+s[0];$("tLat").textContent=n+". "+s[1];
   document.title=s[1]+" – Koran Warsh";$("prev").disabled=n===1;$("next").disabled=n===114;
@@ -243,6 +305,11 @@ async function show(n,verse){
       if(tr){const x=nlFor(n,w);h+=`<span class="t">`+(x.cont?`<i>(vervolg; vertaling bij vers ${w-1})</i>`:x.parts.map(([hn,tt],j)=>(x.parts.length>1?`<b>${w}${"abcdefg"[j]}</b>`:`<b>${w}</b>`)+esc(tt)).join(" "))+`</span>`}
       return h+"</span> "}).join("");
     markBms();
+    if(plan&&curDay()){const d=curDay(),P=portion(d);
+      if(P.to[0]===n){const el=$("v"+P.to[1]);if(el){const m=document.createElement("div");m.className="kend";m.innerHTML=`<span>▸ Einde dagportie ${d} van je khatm</span><button type="button" id="kEndDone">✓ Gelezen</button>`;
+        if(tr)el.after(m);else{el.after(m)}
+        m.querySelector("button").onclick=e=>{e.stopPropagation();markDone(d)}}}}
+    if(keep){window.scrollTo({top:sy});observe();highlight();return}
     if(verse){const el=$("v"+verse);if(el){el.classList.add("hl");el.scrollIntoView({block:"center"});setTimeout(()=>el.classList.remove("hl"),2500);saveLast(n,verse)}}
     else{window.scrollTo({top:0});saveLast(n,1)}
     observe();highlight();

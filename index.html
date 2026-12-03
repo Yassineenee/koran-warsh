@@ -273,8 +273,8 @@ $("aShare").onclick=async()=>{
   const body=txt+"\n— "+ref(cur,sel)+" (Warsh)\n"+url;
   try{if(navigator.share&&matchMedia("(pointer:coarse)").matches){await navigator.share({title:ref(cur,sel),text:body});return}
     await navigator.clipboard.writeText(body);toast("Vers en link gekopieerd")}catch(e){if(e&&e.name==="AbortError")return;toast("Kopiëren lukte niet")}};
-$("aPlay").onclick=()=>{$("acts").hidden=true;startPlay(cur,sel,false)};
-$("playSura").onclick=()=>startPlay(cur,1,true);
+$("aPlay").onclick=()=>{const w=sel;deselect();startPlay(cur,w,false)};
+$("playSura").onclick=()=>{deselect();startPlay(cur,1,true)};
 $("st").onchange=()=>{const v=+$("st").value;if(v)prog[cur]=v;else delete prog[cur];store.set("prog",prog);renderList();toast(["Gemarkeerd als niet begonnen","Gemarkeerd: aan het leren","Gemarkeerd als gekend"][v])};
 
 /* ---------- audio ---------- */
@@ -295,7 +295,10 @@ function queue(fromStart){
 function highlight(){for(const el of document.querySelectorAll(".v.play,.basm.play"))el.classList.remove("play");
   if(!P||P.s!==cur)return;const f=P.files[P.i];
   if(f&&f[2]==="b"){$("basm").classList.add("play");return}
-  const el=$("v"+P.w);if(el){el.classList.add("play");const r=el.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight-160)el.scrollIntoView({block:"center",behavior:"smooth"})}}
+  // highlight every Warsh verse this audio file covers (one Hafs verse can span two Warsh verses)
+  const h=f?f[1]:0,rows=D.hafs[P.s-1];let first=null;
+  rows.forEach(([a,b],i)=>{if(h>=a&&h<=b){const el=$("v"+(i+1));if(el){el.classList.add("play");if(!first)first=el}}});
+  if(first){const r=first.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight-160)first.scrollIntoView({block:"center",behavior:"smooth"})}}
 function advance(){ // move to next Warsh verse; returns false at the end of the Quran
   P.rep=0;P.i=0;P.files=[];
   if(P.w<D.suras[P.s-1].length){P.w++;queue(false);if(!P.files.length)return advance();return true}

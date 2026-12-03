@@ -1,5 +1,7 @@
 # Koran – Warsh
 
-Alle 114 soera's in de riwayat Warsh ʿan Nāfiʿ. Tekst: Mushaf Warsh van het King Fahd Complex, geladen via [quran-api](https://github.com/fawazahmed0/quran-api).
+Alle 114 soera's in de riwayat Warsh ʿan Nāfiʿ.
 
-Open een vers direct met `#soera:vers`, bv. `#2:255`.
+Tekst en lettertype: officiële Warsh-uitgave van het King Fahd Glorious Quran Printing Complex (KFGQPC Warsh Uthmanic Data v10, https://qurancomplex.gov.sa/en/techquran/dev/), versnummering volgens Warsh (6214 verzen).
+
+Open een vers direct met `#soera:vers`, bv. `#2:254`.

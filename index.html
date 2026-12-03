@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Amiri+Quran&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"KFGQPC Warsh";src:url(warsh.10.woff2) format("woff2");font-display:block}
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f1e4,#0f1a15);--page:light-dark(#fffdf6,#15231c);--ink:light-dark(#1d2a22,#ece6d4);
 --muted:light-dark(#6b7466,#9aa596);--green:light-dark(#0f4d36,#7fc4a2);--gold:light-dark(#a8812f,#d6b35f);--line:light-dark(#e4dcc6,#2a3b32)}
@@ -36,10 +37,9 @@ main{padding:clamp(16px,4vw,48px)}
 .head::before{content:"";position:absolute;inset:4px;border:1px solid var(--gold);border-radius:7px;opacity:.5;pointer-events:none}
 .head .ar{font:700 38px/1.3 "Scheherazade New",serif;color:var(--green)}
 .head .lat{color:var(--muted);font-size:14px}
-.basm{text-align:center;font:400 calc(var(--fs)*1.05)/2 "Scheherazade New","Amiri Quran",serif;color:var(--green);margin:6px 0 14px}
-#text{direction:rtl;text-align:justify;text-align-last:center;font:400 var(--fs)/2.15 "Scheherazade New","Amiri Quran",serif}
+.basm{text-align:center;font:400 calc(var(--fs)*1.05)/2 "KFGQPC Warsh",serif;color:var(--green);margin:6px 0 14px}
+#text{direction:rtl;text-align:justify;text-align-last:center;font:400 var(--fs)/2.15 "KFGQPC Warsh",serif}
 .v{transition:background .3s;border-radius:6px}.v:target,.v.hl{background:light-dark(#f3e6bf,#3a3520)}
-.num{color:var(--gold);font-size:.85em;margin:0 .25em;white-space:nowrap}
 .msg{text-align:center;color:var(--muted);padding:40px 0;font-size:15px;direction:ltr}
 .nav{display:flex;justify-content:space-between;gap:10px;max-width:860px;margin:16px auto 0}
 .nav button{min-height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--green);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
@@ -74,16 +74,14 @@ aside.open{transform:none;box-shadow:0 0 0 100vmax #0006}
     <div id="text"><div class="msg">Laden…</div></div>
   </article>
   <div class="nav"><button id="prev" type="button">← Vorige soera</button><button id="next" type="button">Volgende soera →</button></div>
-  <footer>Tekst: Mushaf Warsh van het King Fahd Complex (qurancomplex.gov.sa), geladen via de open <a href="https://github.com/fawazahmed0/quran-api" target="_blank" rel="noopener">quran-api</a>. Vereist internetverbinding. Tip: open een vers direct met bv. <code>#2:255</code>.</footer>
+  <footer>Tekst en lettertype: officiële Warsh-uitgave van het King Fahd Complex (KFGQPC Warsh Uthmanic Data v10, <a href="https://qurancomplex.gov.sa/en/techquran/dev/" target="_blank" rel="noopener">qurancomplex.gov.sa</a>), versnummering volgens Warsh. Tip: open een vers direct met bv. <code>#2:255</code>.</footer>
 </main>
 </div>
 <script>
 {
 const S=[["الفاتحة","Al-Fātiḥa"],["البقرة","Al-Baqara"],["آل عمران","Āl ʿImrān"],["النساء","An-Nisāʾ"],["المائدة","Al-Māʾida"],["الأنعام","Al-Anʿām"],["الأعراف","Al-Aʿrāf"],["الأنفال","Al-Anfāl"],["التوبة","At-Tawba"],["يونس","Yūnus"],["هود","Hūd"],["يوسف","Yūsuf"],["الرعد","Ar-Raʿd"],["إبراهيم","Ibrāhīm"],["الحجر","Al-Ḥijr"],["النحل","An-Naḥl"],["الإسراء","Al-Isrāʾ"],["الكهف","Al-Kahf"],["مريم","Maryam"],["طه","Ṭā-Hā"],["الأنبياء","Al-Anbiyāʾ"],["الحج","Al-Ḥajj"],["المؤمنون","Al-Muʾminūn"],["النور","An-Nūr"],["الفرقان","Al-Furqān"],["الشعراء","Ash-Shuʿarāʾ"],["النمل","An-Naml"],["القصص","Al-Qaṣaṣ"],["العنكبوت","Al-ʿAnkabūt"],["الروم","Ar-Rūm"],["لقمان","Luqmān"],["السجدة","As-Sajda"],["الأحزاب","Al-Aḥzāb"],["سبأ","Sabaʾ"],["فاطر","Fāṭir"],["يس","Yā-Sīn"],["الصافات","Aṣ-Ṣāffāt"],["ص","Ṣād"],["الزمر","Az-Zumar"],["غافر","Ghāfir"],["فصلت","Fuṣṣilat"],["الشورى","Ash-Shūrā"],["الزخرف","Az-Zukhruf"],["الدخان","Ad-Dukhān"],["الجاثية","Al-Jāthiya"],["الأحقاف","Al-Aḥqāf"],["محمد","Muḥammad"],["الفتح","Al-Fatḥ"],["الحجرات","Al-Ḥujurāt"],["ق","Qāf"],["الذاريات","Adh-Dhāriyāt"],["الطور","Aṭ-Ṭūr"],["النجم","An-Najm"],["القمر","Al-Qamar"],["الرحمن","Ar-Raḥmān"],["الواقعة","Al-Wāqiʿa"],["الحديد","Al-Ḥadīd"],["المجادلة","Al-Mujādila"],["الحشر","Al-Ḥashr"],["الممتحنة","Al-Mumtaḥana"],["الصف","Aṣ-Ṣaff"],["الجمعة","Al-Jumuʿa"],["المنافقون","Al-Munāfiqūn"],["التغابن","At-Taghābun"],["الطلاق","Aṭ-Ṭalāq"],["التحريم","At-Taḥrīm"],["الملك","Al-Mulk"],["القلم","Al-Qalam"],["الحاقة","Al-Ḥāqqa"],["المعارج","Al-Maʿārij"],["نوح","Nūḥ"],["الجن","Al-Jinn"],["المزمل","Al-Muzzammil"],["المدثر","Al-Muddaththir"],["القيامة","Al-Qiyāma"],["الإنسان","Al-Insān"],["المرسلات","Al-Mursalāt"],["النبأ","An-Nabaʾ"],["النازعات","An-Nāziʿāt"],["عبس","ʿAbasa"],["التكوير","At-Takwīr"],["الانفطار","Al-Infiṭār"],["المطففين","Al-Muṭaffifīn"],["الانشقاق","Al-Inshiqāq"],["البروج","Al-Burūj"],["الطارق","Aṭ-Ṭāriq"],["الأعلى","Al-Aʿlā"],["الغاشية","Al-Ghāshiya"],["الفجر","Al-Fajr"],["البلد","Al-Balad"],["الشمس","Ash-Shams"],["الليل","Al-Layl"],["الضحى","Aḍ-Ḍuḥā"],["الشرح","Ash-Sharḥ"],["التين","At-Tīn"],["العلق","Al-ʿAlaq"],["القدر","Al-Qadr"],["البينة","Al-Bayyina"],["الزلزلة","Az-Zalzala"],["العاديات","Al-ʿĀdiyāt"],["القارعة","Al-Qāriʿa"],["التكاثر","At-Takāthur"],["العصر","Al-ʿAṣr"],["الهمزة","Al-Humaza"],["الفيل","Al-Fīl"],["قريش","Quraysh"],["الماعون","Al-Māʿūn"],["الكوثر","Al-Kawthar"],["الكافرون","Al-Kāfirūn"],["النصر","An-Naṣr"],["المسد","Al-Masad"],["الإخلاص","Al-Ikhlāṣ"],["الفلق","Al-Falaq"],["الناس","An-Nās"]];
-const BASES=["https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quranwarsh/","https://fastly.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quranwarsh/"];
 const $=id=>document.getElementById(id);
-const cache={};let cur=1,fs=34,basmala="";
-const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+let cur=1,fs=34,DATA=null;
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯʿʾـً-ْ'ʿʾ\-\s]/g,"").replace(/^al|^a[nsrtdzl]h?/,"");
 try{fs=+localStorage.getItem("warsh-fs")||34}catch(e){}
 const applyFs=()=>{document.documentElement.style.setProperty("--fs",fs+"px");try{localStorage.setItem("warsh-fs",fs)}catch(e){}};
@@ -95,11 +93,11 @@ function renderList(f){
     if(q&&!(String(n)===q||s[0].includes(q)||norm(s[1]).includes(nq)||s[1].toLowerCase().includes(q.toLowerCase())))return"";
     return `<li><a href="#${n}" data-n="${n}" class="${n===cur?"on":""}"><span class="n">${n}</span><span>${s[1]}</span><span class="ar">${s[0]}</span></a></li>`}).join("");
 }
-async function get(n){
-  if(cache[n])return cache[n];
-  let err;
-  for(const b of BASES){try{const r=await fetch(b+n+".min.json");if(!r.ok)throw new Error(r.status);const j=await r.json();return cache[n]=j.chapter}catch(e){err=e}}
-  throw err;
+async function load(){
+  if(DATA)return DATA;
+  if(window.WARSH)return DATA=window.WARSH;
+  const r=await fetch("warsh.json");if(!r.ok)throw new Error(r.status);
+  return DATA=await r.json();
 }
 async function show(n,verse){
   cur=n;const s=S[n-1];
@@ -109,16 +107,13 @@ async function show(n,verse){
   renderList($("q").value);
   const t=$("text");t.innerHTML='<div class="msg">Soera laden…</div>';$("basm").hidden=true;
   try{
-    if(!basmala&&n!==1){const f=await get(1);basmala=f[0].text}
-    const vs=await get(n);if(cur!==n)return;
-    if(n!==1&&n!==9&&basmala){$("basm").textContent=basmala;$("basm").hidden=false}
+    const D=await load();if(cur!==n)return;
+    if(n!==9){$("basm").textContent=D.basmala;$("basm").hidden=false}
     t.textContent="";
-    for(const v of vs){
-      const sp=document.createElement("span");sp.className="v";sp.id="v"+v.verse;
-      sp.append(v.text+" ");
-      const nm=document.createElement("span");nm.className="num";nm.textContent="﴿"+ar(v.verse)+"﴾";
-      sp.append(nm," ");t.append(sp);
-    }
+    D.suras[n-1].forEach((tx,i)=>{
+      const sp=document.createElement("span");sp.className="v";sp.id="v"+(i+1);
+      sp.textContent=tx;t.append(sp," ");
+    });
     if(verse){const el=$("v"+verse);if(el){el.classList.add("hl");el.scrollIntoView({block:"center"});setTimeout(()=>el.classList.remove("hl"),3000)}}
     else window.scrollTo({top:0});
   }catch(e){

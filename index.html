@@ -254,14 +254,17 @@ function observe(){if(io)io.disconnect();io=new IntersectionObserver(es=>{for(co
 
 $("text").addEventListener("click",e=>{const v=e.target.closest(".v");if(!v)return;
   if(hide&&!v.classList.contains("shown")){v.classList.add("shown");return}
+  if(+v.dataset.v===sel){deselect();return}
   selectVerse(+v.dataset.v)});
 $("text").addEventListener("keydown",e=>{if(e.key==="Enter"){const v=e.target.closest(".v");if(v)v.click()}});
 function selectVerse(w){
-  for(const el of document.querySelectorAll("#text .v.sel"))el.classList.remove("sel");
+  for(const el of document.querySelectorAll("#text .v.sel,#text .v.hl"))el.classList.remove("sel","hl");
   sel=w;$("v"+w).classList.add("sel");$("actWho").textContent=ref(cur,w);
   $("aBm").textContent=bms.some(([s,v])=>s===cur&&v===w)?"★ Bladwijzer":"☆ Bladwijzer";$("acts").hidden=false;
 }
-$("aClose").onclick=()=>{$("acts").hidden=true;const el=document.querySelector("#text .v.sel");if(el)el.classList.remove("sel")};
+function deselect(){$("acts").hidden=true;sel=0;for(const el of document.querySelectorAll("#text .v.sel"))el.classList.remove("sel")}
+$("aClose").onclick=deselect;
+document.addEventListener("click",e=>{if(!sel)return;if(e.target.closest("#text .v,#acts,#player,#search,aside,.bar"))return;deselect()});
 $("aBm").onclick=()=>{const i=bms.findIndex(([s,v])=>s===cur&&v===sel);
   if(i>=0){bms.splice(i,1);toast("Bladwijzer verwijderd")}else{bms.push([cur,sel]);bms.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);toast("Bladwijzer toegevoegd")}
   store.set("bms",bms);markBms();selectVerse(sel);renderList()};
@@ -296,8 +299,7 @@ function highlight(){for(const el of document.querySelectorAll(".v.play,.basm.pl
 function advance(){ // move to next Warsh verse; returns false at the end of the Quran
   P.rep=0;P.i=0;P.files=[];
   if(P.w<D.suras[P.s-1].length){P.w++;queue(false);if(!P.files.length)return advance();return true}
-  if(P.s<114){const ns=P.s+1;P.s=ns;P.w=1;if(ns!==9)P.files=[[1,1,"b"]];queue(true);location.hash=String(ns);return true}
-  return false;
+  return false; // stop at the end of the surah
 }
 function go(){
   if(!P)return;
@@ -314,7 +316,7 @@ A.addEventListener("ended",()=>{if(P){P.i++;go()}});
 A.addEventListener("error",()=>{if(P){toast("Audio voor dit vers niet beschikbaar");P.i++;setTimeout(go,400)}});
 function stopPlay(){A.pause();P=null;$("player").hidden=true;document.body.classList.remove("playing");highlight()}
 $("pStop").onclick=stopPlay;
-$("pToggle").onclick=()=>{if(A.paused){A.play();$("pToggle").textContent="⏸"}else{A.pause();$("pToggle").textContent="▶"}};
+$("pToggle").onclick=()=>{if(A.paused){A.play();$("pToggle").textContent="⏸";highlight()}else{A.pause();$("pToggle").textContent="▶";for(const el of document.querySelectorAll(".v.play,.basm.play"))el.classList.remove("play")}};
 $("pNext").onclick=()=>{if(P){if(advance())go();else stopPlay()}};
 $("pPrev").onclick=()=>{if(P&&P.w>1){startPlay(P.s,P.w-1,false)}else if(P)startPlay(P.s,1,true)};
 $("reciter").onchange=()=>{store.set("reciter",$("reciter").value);if(P)go()};
